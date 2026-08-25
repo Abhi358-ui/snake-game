@@ -169,7 +169,7 @@ score = 0;
 scoreElement.innerText = score;
 time = `00-00`
 
-highScore = localStorage.getItem("highScore");
+highScore = localStorage.getItem("highScore") || 0;
 hightScoreElement.innerText = highScore;
 
     interValId = setInterval(() => {
