@@ -5,9 +5,9 @@ const gameStartModal = document.querySelector(".start-game");
 const gameOverModal = document.querySelector(".game-over");
 const restartButton = document.querySelector(".btn-restart");
 
-const scoreElement = document.getElementById('score')
-const hightScoreElement = document.getElementById("high-score")
-const timeElement = document.getElementById("time")
+const scoreElement = document.getElementById("score");
+const hightScoreElement = document.getElementById("high-score");
+const timeElement = document.getElementById("time");
 
 const blockHeight = 30;
 const blockWidth = 30;
@@ -52,9 +52,6 @@ function render() {
 
   blocks[`${food.x}-${food.y}`].classList.add("food");
 
-  
-
-
   if (direction === "left") {
     head = { x: snake[0].x, y: snake[0].y - 1 };
   } else if (direction === "right") {
@@ -65,7 +62,7 @@ function render() {
     head = { x: snake[0].x - 1, y: snake[0].y };
   }
 
-  if (head.x < 0 || head.y < 0 || head.x >= rows || head.y >= cols ) {
+  if (head.x < 0 || head.y < 0 || head.x >= rows || head.y >= cols) {
     clearInterval(interValId);
 
     modal.style.display = "flex";
@@ -77,7 +74,6 @@ function render() {
 
   // if food consumed
   if (head.x == food.x && head.y == food.y) {
-    
     blocks[`${food.x}-${food.y}`].classList.remove("food");
     food = {
       x: Math.floor(Math.random() * rows),
@@ -91,7 +87,7 @@ function render() {
     scoreElement.innerText = score;
 
     if (score > highScore) {
-        localStorage.setItem("highScore", score.toString());
+      localStorage.setItem("highScore", score.toString());
     }
   }
 
@@ -107,6 +103,8 @@ function render() {
   });
 }
 
+
+// control logic using the key
 document.addEventListener("keydown", (e) => {
   if (e.key == "ArrowUp") {
     direction = "up";
@@ -119,61 +117,62 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+
+// start button listener and function
 startButton.addEventListener("click", () => {
   modal.style.display = "none";
-  
+
   interValId = setInterval(() => {
     render();
   }, 400);
 
-  console.log("run");
   setInterval(() => {
     let [min, sec] = time.split("-").map(Number);
 
     if (sec == 59) {
-        min += 1;
-        sec = 0;
+      min += 1;
+      sec = 0;
+    } else {
+      sec += 1;
     }
-    else {
-        sec += 1;
-    }
-    time = `${min}-${sec}`
+    time = `${min}-${sec}`;
     timeElement.innerText = time;
   }, 1000);
 });
 
 
 
+// restarting event listener
 restartButton.addEventListener("click", restartGame);
 
-function restartGame() {
-    modal.style.display = 'none'
-    blocks[`${food.x}-${food.y}`].classList.remove("food");
 
-    
-    snake.forEach((e) => {
+// Restarting game
+function restartGame() {
+  modal.style.display = "none";
+  blocks[`${food.x}-${food.y}`].classList.remove("food");
+
+  snake.forEach((e) => {
     blocks[`${e.x}-${e.y}`].classList.remove("fill");
-    });
-    snake = [
-        {
+  });
+  snake = [
+    {
       x: 3,
       y: 3,
     },
-];
-food = {
+  ];
+  food = {
     x: Math.floor(Math.random() * rows),
     y: Math.floor(Math.random() * cols),
-};
+  };
 
-score = 0;
-scoreElement.innerText = score;
-time = `00-00`
+  score = 0;
+  scoreElement.innerText = score;
+  time = `00-00`;
 
-highScore = localStorage.getItem("highScore") || 0;
-hightScoreElement.innerText = highScore;
+  highScore = localStorage.getItem("highScore") || 0;
+  hightScoreElement.innerText = highScore;
 
-    interValId = setInterval(() => {
+  interValId = setInterval(() => {
     render();
   }, 300);
-    
 }
